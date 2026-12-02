@@ -3,7 +3,7 @@ import {createRef, createRefArray} from '@canvas-commons/core';
 import {C, Header, T, loadBrandFonts} from './brand';
 import {Bar, Box, K, Label, Note, Stat, reveal, stdDashes} from './cmskit';
 
-const ROWS: [string, number][] = [['goose-cms', 111659], ['Umbraco', 18976], ['Drupal', 2364], ['Wagtail', 170], ['WordPress', 139], ['Payload', 62]];
+const ROWS: [string, number][] = [['goose-cms', 111488], ['Umbraco', 20439], ['Drupal', 2418], ['Wagtail', 169], ['WordPress', 150], ['Payload', 65]];
 
 export default makeScene2D(function* (view) {
   view.fill(C.bg);
@@ -22,7 +22,7 @@ export default makeScene2D(function* (view) {
         <Label x={190} y={408} text="Home page, req/s" />
         {ROWS.map(([name, value], i) => {
           const y = 480 + i * 76;
-          const w = Math.max(8, (620 * value) / 111659);
+          const w = Math.max(8, (620 * value) / 111488);
           const us = i === 0;
           return (
             <Node>
@@ -32,13 +32,13 @@ export default makeScene2D(function* (view) {
             </Node>
           );
         })}
-        <Note x={150} y={984} text="Quillfern test site, SQLite, production mode, 32 connections. Apple M5. goose-cms 1.19." size={20} />
+        <Note x={150} y={984} text="Quillfern test site, SQLite, production mode, 32 connections. Apple M5. goose-cms 1.26." size={20} />
       </Node>
       <Node ref={memory}>
-        <Stat x={1190} y={380} title="Idle memory" big="22" unit="MB" rest="Others: 107 to 591 MB" />
+        <Stat x={1190} y={380} title="Idle memory" big="29" unit="MB" rest="Others: 107 to 576 MB" />
       </Node>
       <Node ref={start}>
-        <Stat x={1190} y={680} title="Start to first page" big="0.6" unit="s" rest="Others: 0.8 to 3.5 s" />
+        <Stat x={1190} y={680} title="Start to first page" big="0.6" unit="s" rest="Others: 0.7 to 2.4 s" />
       </Node>
     </Node>,
   );

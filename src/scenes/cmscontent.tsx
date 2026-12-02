@@ -76,7 +76,7 @@ export default makeScene2D(function* (view) {
         <T text="pick ›" x={1650} y={fields[3].top + 37} size={18} weight={500} color={C.cyan} lineHeight={22} />
       </Node>
       <Node ref={why}>
-        <Pill y={950} text="Typed fields: a typo in a template is a compile error, not a blank page." />
+        <Pill y={950} text="Typed fields: a wrong field name is a build error, not a blank page." />
       </Node>
     </Node>,
   );

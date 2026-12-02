@@ -34,8 +34,8 @@ export default makeScene2D(function* (view) {
         <Box x={1270} y={364} w={500} h={520} />
         <Label x={1310} y={392} text="Ship it" />
         <Tile x={1310} y={440} w={420} h={150} text={'one binary\n+ one SQLite file'} fill={C.cyan} color={C.ink} size={30} />
-        <Txt text="21" x={1310} y={630} anchor={[-1, -1]} fontFamily={HEAD} fontSize={76} fontWeight={800} fill={C.cyan} lineHeight={76} />
-        <T text="MB project" x={1400} y={668} size={30} weight={600} color={C.cyan} lineHeight={36} />
+        <Txt text="29" x={1310} y={630} anchor={[-1, -1]} fontFamily={HEAD} fontSize={76} fontWeight={800} fill={C.cyan} lineHeight={76} />
+        <T text="MB project" x={1424} y={668} size={30} weight={600} color={C.cyan} lineHeight={36} />
         <T text={'Others: 123 MB\nto 1.37 GB'} x={1310} y={736} size={24} weight={500} color={K.light} lineHeight={32} />
       </Node>
       <Node ref={docs}>

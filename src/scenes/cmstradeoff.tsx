@@ -3,7 +3,7 @@ import {createRef, createRefArray} from '@canvas-commons/core';
 import {C, Header, T, loadBrandFonts} from './brand';
 import {Bar, Box, K, Label, Pill, Stat, reveal, stdDashes} from './cmskit';
 
-const ROWS: [string, number, string][] = [['goose-cms', 82, '~82 (full build)'], ['Payload', 27, '~27'], ['Umbraco', 8, '~8'], ['Drupal', 2, '~2'], ['WordPress', 0.1, '0.1']];
+const ROWS: [string, number, string][] = [['Payload', 27, '~27'], ['Umbraco', 8, '~8'], ['goose-cms', 7, '~7'], ['Drupal', 2, '~2'], ['Wagtail', 1.5, '~1.5'], ['WordPress', 0.1, '0.1']];
 
 export default makeScene2D(function* (view) {
   view.fill(C.bg);
@@ -22,9 +22,9 @@ export default makeScene2D(function* (view) {
         <Box x={150} y={380} w={1000} h={470} />
         <Label x={190} y={408} text="Template change visible, seconds" />
         {ROWS.map(([name, value, label], i) => {
-          const y = 480 + i * 70;
-          const w = Math.max(8, (480 * value) / 82);
-          const us = i === 0;
+          const y = 474 + i * 62;
+          const w = Math.max(8, (480 * value) / 27);
+          const us = name === 'goose-cms';
           return (
             <Node>
               <T text={name} x={190} y={y + 4} size={26} weight={us ? 700 : 600} color={us ? C.pink : C.white} lineHeight={32} />
