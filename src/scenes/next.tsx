@@ -9,7 +9,7 @@ export default makeScene2D(function* (view) {
   const head = createRefArray<Node>();
   view.add(
     <Node ref={stage} x={-960} y={-540}>
-      <Header items={head} kind="next" eyebrow="Up Next" title="[NEXT SECTION TITLE]" subtitle="Compiles to C. Stacks, not a heap. Checked before it runs." />
+      <Header items={head} kind="next" eyebrow="Up Next" title="goose-cms" subtitle="A Kentico-style CMS, built on gweb." />
     </Node>,
   );
   const dashes = addDashes(stage(), [

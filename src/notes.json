@@ -535,15 +535,796 @@
       "items": [
         [
           "SAY",
-          "So that's Goose in a nutshell. It compiles to C, it uses stacks instead of a heap, and it catches memory bugs before your code runs. Now let's look at what I built with it."
+          "So that's Goose and gweb. Now the thing I actually came to show you: a full CMS built on top of them."
+        ]
+      ],
+      "tips": []
+    },
+    "cmsoverview:intro": {
+      "items": [
+        [
+          "SAY",
+          "goose-cms works like Kentico."
+        ]
+      ],
+      "tips": []
+    },
+    "cmsoverview:model": {
+      "items": [
+        [
+          "SAY",
+          "You describe content in code: fields in a Goose file, markup in HTML."
+        ]
+      ],
+      "tips": []
+    },
+    "cmsoverview:build": {
+      "items": [
+        [
+          "SAY",
+          "The CMS turns that into forms, a page builder and pickers."
+        ]
+      ],
+      "tips": []
+    },
+    "cmsoverview:get": {
+      "items": [
+        [
+          "SAY",
+          "Editors get an admin at /admin."
+        ]
+      ],
+      "tips": []
+    },
+    "cmsoverview:why": {
+      "items": [
+        [
+          "SAY",
+          "Why build it? We wanted Kentico's model without its weight."
+        ]
+      ],
+      "tips": []
+    },
+    "cmsoverview:files": {
+      "items": [
+        [
+          "SAY",
+          "And it all compiles into the same single binary."
+        ]
+      ],
+      "tips": []
+    },
+    "cmsdrivers:intro": {
+      "items": [
+        [
+          "SAY",
+          "Every decision came back to four rules."
+        ]
+      ],
+      "tips": []
+    },
+    "cmsdrivers:model": {
+      "items": [
+        [
+          "SAY",
+          "Work like Kentico, because that's what our editors and clients know."
+        ]
+      ],
+      "tips": []
+    },
+    "cmsdrivers:split": {
+      "items": [
+        [
+          "SAY",
+          "Code owns the shapes, editors own the content."
+        ]
+      ],
+      "tips": []
+    },
+    "cmsdrivers:runtime": {
+      "items": [
+        [
+          "SAY",
+          "Stay true to Goose: stack over heap, one binary, our own libraries."
+        ]
+      ],
+      "tips": []
+    },
+    "cmsdrivers:proof": {
+      "items": [
+        [
+          "SAY",
+          "And measure everything instead of guessing."
+        ]
+      ],
+      "tips": []
+    },
+    "cmskentico:intro": {
+      "items": [
+        [
+          "SAY",
+          "If you know Kentico, this looks familiar."
+        ]
+      ],
+      "tips": []
+    },
+    "cmskentico:area": {
+      "items": [
+        [
+          "SAY",
+          "A page type has areas."
+        ]
+      ],
+      "tips": []
+    },
+    "cmskentico:section": {
+      "items": [
+        [
+          "SAY",
+          "Areas hold sections, and sections have zones."
+        ]
+      ],
+      "tips": []
+    },
+    "cmskentico:widgets": {
+      "items": [
+        [
+          "SAY",
+          "Zones hold widgets."
+        ]
+      ],
+      "tips": []
+    },
+    "cmskentico:also": {
+      "items": [
+        [
+          "SAY",
+          "Channels, the content hub, taxonomies and search indexes all came straight from it."
+        ]
+      ],
+      "tips": []
+    },
+    "cmscontent:intro": {
+      "items": [
+        [
+          "SAY",
+          "Here is a whole widget."
+        ]
+      ],
+      "tips": []
+    },
+    "cmscontent:code": {
+      "items": [
+        [
+          "SAY",
+          "A struct of fields and a template."
+        ]
+      ],
+      "tips": []
+    },
+    "cmscontent:form": {
+      "items": [
+        [
+          "SAY",
+          "That struct is the form editors see, labels and help text included."
+        ]
+      ],
+      "tips": []
+    },
+    "cmscontent:why": {
+      "items": [
+        [
+          "SAY",
+          "Because it's all compiled, a typo in a template fails the build instead of showing a blank page in production."
+        ]
+      ],
+      "tips": [
+        [
+          "Check",
+          "Confirm the compile-error claim before presenting."
+        ]
+      ]
+    },
+    "cmseditor:intro": {
+      "items": [
+        [
+          "SAY",
+          "Editors work on the real page."
+        ]
+      ],
+      "tips": []
+    },
+    "cmseditor:page": {
+      "items": [
+        [
+          "SAY",
+          "The page itself is in the middle."
+        ]
+      ],
+      "tips": []
+    },
+    "cmseditor:tree": {
+      "items": [
+        [
+          "SAY",
+          "The tree is on the left."
+        ]
+      ],
+      "tips": []
+    },
+    "cmseditor:sidebar": {
+      "items": [
+        [
+          "SAY",
+          "Settings for whatever you clicked are on the right."
+        ]
+      ],
+      "tips": []
+    },
+    "cmseditor:features": {
+      "items": [
+        [
+          "SAY",
+          "Drafts are shared live between editors, nothing goes live until Publish, and every version is kept."
+        ]
+      ],
+      "tips": []
+    },
+    "cmssites:intro": {
+      "items": [
+        [
+          "SAY",
+          "One app can serve several sites."
+        ]
+      ],
+      "tips": []
+    },
+    "cmssites:hosts": {
+      "items": [
+        [
+          "SAY",
+          "It picks the site by the host name."
+        ]
+      ],
+      "tips": []
+    },
+    "cmssites:binary": {
+      "items": [
+        [
+          "SAY",
+          "They share one binary."
+        ]
+      ],
+      "tips": []
+    },
+    "cmssites:store": {
+      "items": [
+        [
+          "SAY",
+          "And one SQLite file."
+        ]
+      ],
+      "tips": []
+    },
+    "cmssites:why": {
+      "items": [
+        [
+          "SAY",
+          "So content can be reused across sites."
+        ]
+      ],
+      "tips": []
+    },
+    "cmslibs:intro": {
+      "items": [
+        [
+          "SAY",
+          "When the CMS needed something, we wrote a Goose library instead of pulling in a C one."
+        ]
+      ],
+      "tips": []
+    },
+    "cmslibs:row1": {
+      "items": [
+        [
+          "SAY",
+          "Search, images and storage. The search index works like Lucene; more on that next."
+        ]
+      ],
+      "tips": []
+    },
+    "cmslibs:row2": {
+      "items": [
+        [
+          "SAY",
+          "Unicode, the SQLite store, and Postgres coming next."
+        ]
+      ],
+      "tips": []
+    },
+    "cmslibs:stack": {
+      "items": [
+        [
+          "SAY",
+          "And the house rule held: keep data on the stack, use the heap only when nothing else works."
+        ]
+      ],
+      "tips": []
+    },
+    "cmssearchindexes:intro": {
+      "items": [
+        [
+          "SAY",
+          "Search works like Kentico."
+        ]
+      ],
+      "tips": []
+    },
+    "cmssearchindexes:index": {
+      "items": [
+        [
+          "SAY",
+          "An admin makes as many indexes as they need: which sites, which branches of the page tree, which types."
+        ]
+      ],
+      "tips": []
+    },
+    "cmssearchindexes:fields": {
+      "items": [
+        [
+          "SAY",
+          "And per field: whether it's searched, how much it weighs, and what it shows as."
+        ]
+      ],
+      "tips": []
+    },
+    "cmssearchindexes:engine": {
+      "items": [
+        [
+          "SAY",
+          "Then pick the engine: SQLite FTS5, or our own goose-search. Same hits, same order either way."
+        ]
+      ],
+      "tips": []
+    },
+    "cmssearchindexes:rebuild": {
+      "items": [
+        [
+          "SAY",
+          "Rebuilds happen in the background, so search never goes dark."
+        ]
+      ],
+      "tips": []
+    },
+    "cmssearchengine:intro": {
+      "items": [
+        [
+          "SAY",
+          "goose-search is built the way Lucene is."
+        ]
+      ],
+      "tips": []
+    },
+    "cmssearchengine:writer": {
+      "items": [
+        [
+          "SAY",
+          "A writer buffers new documents."
+        ]
+      ],
+      "tips": []
+    },
+    "cmssearchengine:segments": {
+      "items": [
+        [
+          "SAY",
+          "It flushes them into segments that are never rewritten."
+        ]
+      ],
+      "tips": []
+    },
+    "cmssearchengine:readers": {
+      "items": [
+        [
+          "SAY",
+          "Readers memory-map them, so any thread can search them."
+        ]
+      ],
+      "tips": []
+    },
+    "cmssearchengine:facts": {
+      "items": [
+        [
+          "SAY",
+          "Deletes are a bitmap, merges roll small segments into bigger ones, and the commit point is written last, so a crash never leaves a broken index."
+        ]
+      ],
+      "tips": []
+    },
+    "cmssearchprofile:intro": {
+      "items": [
+        [
+          "SAY",
+          "Before optimizing anything, we profiled."
+        ]
+      ],
+      "tips": []
+    },
+    "cmssearchprofile:fts5": {
+      "items": [
+        [
+          "SAY",
+          "On SQLite FTS5, 92 percent of a search was SQLite overhead."
+        ]
+      ],
+      "tips": []
+    },
+    "cmssearchprofile:index": {
+      "items": [
+        [
+          "SAY",
+          "So we built goose-search, and the page got only about 15 percent faster. The index answered in a microsecond; the rest of the 150 was the page."
+        ]
+      ],
+      "tips": []
+    },
+    "cmssearchprofile:menu": {
+      "items": [
+        [
+          "SAY",
+          "So we fixed the page. Caching the menu tripled it."
+        ]
+      ],
+      "tips": []
+    },
+    "cmssearchprofile:results": {
+      "items": [
+        [
+          "SAY",
+          "Keeping everything a result needs in the index doubled it again. Six thousand searches a second became forty-eight thousand."
+        ]
+      ],
+      "tips": [
+        [
+          "Source",
+          "2026-11-20/21 runs (r21 to r23). Repeated query; the 60-query mix is 44,814/s."
+        ]
+      ]
+    },
+    "cmssearchprofile:rule": {
+      "items": [
+        [
+          "SAY",
+          "The rule: cache only what's safe. Cleared on every publish, never drafts or previews."
+        ]
+      ],
+      "tips": []
+    },
+    "cmssearchtuning:intro": {
+      "items": [
+        [
+          "SAY",
+          "In the library we tried Lucene's tricks and a few of our own, benchmarking each one before and after."
+        ]
+      ],
+      "tips": []
+    },
+    "cmssearchtuning:lookup": {
+      "items": [
+        [
+          "SAY",
+          "A faster word lookup."
+        ]
+      ],
+      "tips": [
+        [
+          "Note",
+          "The 1.4x includes a few smaller tweaks from the same round."
+        ]
+      ]
+    },
+    "cmssearchtuning:packing": {
+      "items": [
+        [
+          "SAY",
+          "Bit-packing made the index a fifth smaller."
+        ]
+      ],
+      "tips": []
+    },
+    "cmssearchtuning:skipping": {
+      "items": [
+        [
+          "SAY",
+          "Starting with the rarest word and skipping blocks: one query read 6 of 782 blocks."
+        ]
+      ],
+      "tips": []
+    },
+    "cmssearchtuning:prefix": {
+      "items": [
+        [
+          "SAY",
+          "Prefix searches union bitmaps instead of merging lists."
+        ]
+      ],
+      "tips": []
+    },
+    "cmssearchtuning:neon": {
+      "items": [
+        [
+          "SAY",
+          "ARM NEON unpacks a block three times faster."
+        ]
+      ],
+      "tips": []
+    },
+    "cmssearchtuning:dates": {
+      "items": [
+        [
+          "SAY",
+          "And a date index makes newest-first a hundred times faster."
+        ]
+      ],
+      "tips": []
+    },
+    "cmssearchtuning:stack": {
+      "items": [
+        [
+          "SAY",
+          "Through all of it there's no malloc on the query path. Everything a search needs lives on Goose's stack."
+        ]
+      ],
+      "tips": [
+        [
+          "Not on the slide",
+          "Block-max pruning is optional (only pays near 1M docs). Pre-sized query arrays were dropped: no gain, Goose already grows stack arrays in place."
+        ]
+      ]
+    },
+    "cmssearchlucene:intro": {
+      "items": [
+        [
+          "SAY",
+          "So how does it do against Lucene itself? Umbraco searches with Lucene, so we ran the same site on both, with 60 different search words so the cache mostly misses."
+        ]
+      ],
+      "tips": []
+    },
+    "cmssearchlucene:single": {
+      "items": [
+        [
+          "SAY",
+          "Core for core, goose-search does twice the searches per second."
+        ]
+      ],
+      "tips": []
+    },
+    "cmssearchlucene:four": {
+      "items": [
+        [
+          "SAY",
+          "Four workers against Lucene on every core: still twice."
+        ]
+      ],
+      "tips": []
+    },
+    "cmssearchlucene:ten": {
+      "items": [
+        [
+          "SAY",
+          "Ten workers: three times."
+        ]
+      ],
+      "tips": []
+    },
+    "cmssearchlucene:fts5": {
+      "items": [
+        [
+          "SAY",
+          "And this is why we built it: on SQLite FTS5 we were behind Lucene."
+        ]
+      ],
+      "tips": [
+        [
+          "Source",
+          "2026-11-21 cms-bench run (goose-cms r23). Whole search page over HTTP, not the raw libraries."
+        ]
+      ]
+    },
+    "cmsbench:intro": {
+      "items": [
+        [
+          "SAY",
+          "We built the same marketing site on six CMSes and benchmarked them on one machine."
+        ]
+      ],
+      "tips": []
+    },
+    "cmsbench:throughput": {
+      "items": [
+        [
+          "SAY",
+          "goose-cms served about 111 thousand home pages a second. The next best, Umbraco, about 19 thousand."
+        ]
+      ],
+      "tips": []
+    },
+    "cmsbench:memory": {
+      "items": [
+        [
+          "SAY",
+          "It idles at 22 MB."
+        ]
+      ],
+      "tips": []
+    },
+    "cmsbench:startup": {
+      "items": [
+        [
+          "SAY",
+          "And serves its first page 0.6 seconds after starting."
         ]
       ],
       "tips": [
         [
           "Before presenting",
-          "Replace [NEXT SECTION TITLE] on this slide with the real section title."
+          "Numbers are from goose-cms 1.19. Rerun on the current release?"
         ]
       ]
+    },
+    "cmstradeoff:intro": {
+      "items": [
+        [
+          "SAY",
+          "It isn't free."
+        ]
+      ],
+      "tips": []
+    },
+    "cmstradeoff:rebuild": {
+      "items": [
+        [
+          "SAY",
+          "Changing a template means a full compile, about 80 seconds, where WordPress is instant."
+        ]
+      ],
+      "tips": []
+    },
+    "cmstradeoff:score": {
+      "items": [
+        [
+          "SAY",
+          "Editors still rated it the best of the six."
+        ]
+      ],
+      "tips": []
+    },
+    "cmstradeoff:edits": {
+      "items": [
+        [
+          "SAY",
+          "Content edits are instant. Only code changes need a build."
+        ]
+      ],
+      "tips": []
+    },
+    "cmstradeoff:trade": {
+      "items": [
+        [
+          "SAY",
+          "You pay at build time, so visitors never pay at request time."
+        ]
+      ],
+      "tips": []
+    },
+    "cmshowbuilt:intro": {
+      "items": [
+        [
+          "SAY",
+          "How do you know an admin makes sense? We had agents use it like people."
+        ]
+      ],
+      "tips": []
+    },
+    "cmshowbuilt:goldfish": {
+      "items": [
+        [
+          "SAY",
+          "Goldfish reviewers have no memory. They see each screen cold."
+        ]
+      ],
+      "tips": []
+    },
+    "cmshowbuilt:elephant": {
+      "items": [
+        [
+          "SAY",
+          "An elephant knows the whole thing and spots screens that disagree."
+        ]
+      ],
+      "tips": []
+    },
+    "cmshowbuilt:blind": {
+      "items": [
+        [
+          "SAY",
+          "A blind editor edits a real site without reading the code."
+        ]
+      ],
+      "tips": []
+    },
+    "cmshowbuilt:pair": {
+      "items": [
+        [
+          "SAY",
+          "And a dev and an editor agent build one site together using every feature."
+        ]
+      ],
+      "tips": []
+    },
+    "cmshowbuilt:loop": {
+      "items": [
+        [
+          "SAY",
+          "Findings go to fix agents in parallel, we click through the demo, then run the tests and release. Then around again."
+        ]
+      ],
+      "tips": []
+    },
+    "cmshowbuilt:stop": {
+      "items": [
+        [
+          "SAY",
+          "We stopped at 4.5 out of 5, because an LLM reviewer will always find something."
+        ]
+      ],
+      "tips": []
+    },
+    "cmsquickstart:intro": {
+      "items": [
+        [
+          "SAY",
+          "Getting started is a handful of commands."
+        ]
+      ],
+      "tips": []
+    },
+    "cmsquickstart:commands": {
+      "items": [
+        [
+          "SAY",
+          "cms new, seed, add a user, gweb dev."
+        ]
+      ],
+      "tips": []
+    },
+    "cmsquickstart:ship": {
+      "items": [
+        [
+          "SAY",
+          "To deploy you copy one binary and one database file. 21 MB."
+        ]
+      ],
+      "tips": []
+    },
+    "cmsquickstart:docs": {
+      "items": [
+        [
+          "SAY",
+          "The Docker image and a production checklist are in the docs."
+        ]
+      ],
+      "tips": []
+    },
+    "cmsquestions:end": {
+      "items": [
+        [
+          "SAY",
+          "That's it. Questions?"
+        ]
+      ],
+      "tips": []
     }
   }
 }
