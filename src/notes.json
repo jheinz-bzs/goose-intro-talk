@@ -1184,7 +1184,12 @@
           "Changing a template means a rebuild and a restart: about 7 seconds. It used to be 80, until we split the build. WordPress is instant."
         ]
       ],
-      "tips": []
+      "tips": [
+        [
+          "Build times (goose-cms 1.26, 2026-12-02)",
+          "Template change to visible: 7.05 s in all 3 runs (gweb build 6.0 s + restart). Clean setup: 103 s, mostly one-time tool builds; the app's own first build was 41 s."
+        ]
+      ]
     },
     "cmstradeoff:score": {
       "items": [
