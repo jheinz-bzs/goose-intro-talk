@@ -1140,7 +1140,7 @@
       "items": [
         [
           "SAY",
-          "goose-cms served about 111 thousand home pages a second. The next best, Umbraco, about 20 thousand."
+          "goose-cms served about 111 thousand home pages a second. The next best, Umbraco, about 20 thousand: five and a half times fewer."
         ]
       ],
       "tips": []
@@ -1149,7 +1149,7 @@
       "items": [
         [
           "SAY",
-          "It idles under 30 MB. The others start at about 100."
+          "It idles at 29 MB. The next leanest, Drupal, needs 107: almost four times as much."
         ]
       ],
       "tips": []
@@ -1158,7 +1158,7 @@
       "items": [
         [
           "SAY",
-          "And serves its first page 0.6 seconds after starting."
+          "And it serves its first page 0.6 seconds after starting. Drupal is close here, at 0.65."
         ]
       ],
       "tips": [

@@ -1,6 +1,6 @@
-import {Node, makeScene2D} from '@canvas-commons/2d';
+import {Node, Txt, makeScene2D} from '@canvas-commons/2d';
 import {createRef, createRefArray} from '@canvas-commons/core';
-import {C, Header, T, loadBrandFonts} from './brand';
+import {C, HEAD, Header, T, loadBrandFonts} from './brand';
 import {Bar, Box, K, Label, Note, Stat, reveal, stdDashes} from './cmskit';
 
 const ROWS: [string, number][] = [['goose-cms', 111488], ['Umbraco', 20439], ['Drupal', 2418], ['Wagtail', 169], ['WordPress', 150], ['Payload', 65]];
@@ -32,13 +32,15 @@ export default makeScene2D(function* (view) {
             </Node>
           );
         })}
+        <Txt text="5.5x" x={1110} y={700} anchor={[1, -1]} fontFamily={HEAD} fontSize={64} fontWeight={800} fill={C.cyan} lineHeight={70} />
+        <Txt text="faster than #2, Umbraco" x={1110} y={774} anchor={[1, -1]} fontFamily="Montserrat" fontSize={24} fontWeight={600} fill={K.light} lineHeight={30} />
         <Note x={150} y={984} text="Quillfern test site, SQLite, production mode, 32 connections. Apple M5. goose-cms 1.26." size={20} />
       </Node>
       <Node ref={memory}>
-        <Stat x={1190} y={380} title="Idle memory" big="29" unit="MB" rest="Others: 107 to 576 MB" />
+        <Stat x={1190} y={380} title="Idle memory" big="29" unit="MB" lead="3.7x less than #2" rest="Drupal: 107 MB" />
       </Node>
       <Node ref={start}>
-        <Stat x={1190} y={680} title="Start to first page" big="0.6" unit="s" rest="Others: 0.7 to 2.4 s" />
+        <Stat x={1190} y={680} title="Start to first page" big="0.6" unit="s" lead="12% faster than #2" rest="Drupal: 0.65 s" />
       </Node>
     </Node>,
   );

@@ -113,7 +113,7 @@ export function PointCard(props: {x: number; y: number; w: number; h: number; ey
 }
 
 /** A big stat with its unit and a line under it, on a 580 x 280 card. */
-export function Stat(props: {x: number; y: number; title: string; big: string; unit: string; rest: string}) {
+export function Stat(props: {x: number; y: number; title: string; big: string; unit: string; rest: string; lead?: string}) {
   const {x, y} = props;
   return (
     <Node>
@@ -121,7 +121,8 @@ export function Stat(props: {x: number; y: number; title: string; big: string; u
       <Label x={x + 40} y={y + 28} text={props.title} />
       <Txt x={x + 40} y={y + 90} anchor={[-1, -1]} fontFamily={HEAD} fontSize={76} fontWeight={800} fill={C.cyan} text={props.big} lineHeight={76} />
       <Txt x={x + 40 + bigWidth(props.big) + 14} y={y + 90 + 76 - 8} anchor={[-1, 1]} fontFamily="Montserrat" fontSize={30} fontWeight={600} fill={C.cyan} text={props.unit} />
-      <T text={props.rest} x={x + 40} y={y + 196} size={24} weight={500} color={K.light} lineHeight={30} />
+      {props.lead ? <T text={props.lead} x={x + 40} y={y + 184} size={26} weight={700} color={C.cyan} lineHeight={32} /> : null}
+      <T text={props.rest} x={x + 40} y={props.lead ? y + 224 : y + 196} size={24} weight={500} color={K.light} lineHeight={30} />
     </Node>
   );
 }
