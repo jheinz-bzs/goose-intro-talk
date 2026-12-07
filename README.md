@@ -87,3 +87,7 @@ Copy this folder (without `node_modules`), then:
 1. Edit `package.json` name, `src/notes.json` (`key`, titles, notes) and replace the scenes in `src/scenes/` and `src/scene-list.ts`.
 2. Empty `notes/live-notes.json` (`{}`).
 3. `npm install && npm start`.
+
+## goose-cms section data
+
+Benchmark numbers, sources and presentation rules for the cms* scenes: [docs/cms-data.md](docs/cms-data.md).
