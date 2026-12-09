@@ -17,8 +17,20 @@ export interface Manifest {
 
 export const PRERENDER_DIR = '/prerender/';
 
+const MAX_ATTEMPTS = 60;
+const RETRY_DELAY_MS = 1000;
+
+// The prerender can be mid-rebuild or a browser can serve an empty cached body, so retry before giving up.
 export async function loadManifest(): Promise<Manifest> {
-  const response = await fetch(`${PRERENDER_DIR}manifest.json`, {cache: 'no-cache'});
-  if (!response.ok) throw new Error(`Missing prerender manifest (${response.status}); run npm run present`);
-  return (await response.json()) as Manifest;
+  for (let attempt = 1; attempt <= MAX_ATTEMPTS; attempt++) {
+    try {
+      const response = await fetch(`${PRERENDER_DIR}manifest.json`, {cache: 'reload'});
+      const text = await response.text();
+      if (response.ok && text.trim() !== '') return JSON.parse(text) as Manifest;
+    } catch {
+      // fall through to retry
+    }
+    if (attempt < MAX_ATTEMPTS) await new Promise(resolve => setTimeout(resolve, RETRY_DELAY_MS));
+  }
+  throw new Error('The slides are still building or missing; run npm run present and reload.');
 }

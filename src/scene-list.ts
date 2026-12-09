@@ -2,6 +2,7 @@ import {makeProject} from '@canvas-commons/core';
 
 import title from './scenes/title?scene';
 import what from './scenes/what?scene';
+import wouter from './scenes/wouter?scene';
 import pipeline from './scenes/pipeline?scene';
 import memory from './scenes/memory?scene';
 import heap from './scenes/heap?scene';
@@ -22,9 +23,9 @@ import cmssites from './scenes/cmssites?scene';
 import cmslibs from './scenes/cmslibs?scene';
 import cmssearchindexes from './scenes/cmssearchindexes?scene';
 import cmssearchengine from './scenes/cmssearchengine?scene';
-import cmssearchprofile from './scenes/cmssearchprofile?scene';
 import cmssearchtuning from './scenes/cmssearchtuning?scene';
 import cmssearchlucene from './scenes/cmssearchlucene?scene';
+import cmssearchprofile from './scenes/cmssearchprofile?scene';
 import cmsbench from './scenes/cmsbench?scene';
 import cmstradeoff from './scenes/cmstradeoff?scene';
 import cmshowbuilt from './scenes/cmshowbuilt?scene';
@@ -33,5 +34,5 @@ import cmsquestions from './scenes/cmsquestions?scene';
 
 // The one place to list scenes; the editor and the presenter pages both read it.
 export default makeProject({
-  scenes: [title, what, pipeline, memory, heap, safety, bench, web, gweb, gwebtemplates, gwebcomponents, gwebvsnext, next, cmsoverview, cmsdrivers, cmskentico, cmscontent, cmseditor, cmssites, cmslibs, cmssearchindexes, cmssearchengine, cmssearchprofile, cmssearchtuning, cmssearchlucene, cmsbench, cmstradeoff, cmshowbuilt, cmsquickstart, cmsquestions],
+  scenes: [title, what, wouter, pipeline, memory, heap, safety, bench, web, gweb, gwebtemplates, gwebcomponents, gwebvsnext, next, cmsoverview, cmsdrivers, cmskentico, cmscontent, cmseditor, cmssites, cmslibs, cmssearchindexes, cmssearchengine, cmssearchtuning, cmssearchlucene, cmssearchprofile, cmsbench, cmstradeoff, cmshowbuilt, cmsquickstart, cmsquestions],
 });

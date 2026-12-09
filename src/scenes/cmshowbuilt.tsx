@@ -27,7 +27,7 @@ export default makeScene2D(function* (view) {
 
   view.add(
     <Node ref={stage} x={-960} y={-540}>
-      <Header items={head} kind="compact" eyebrow="How We Tested It" title="Agents as Users" subtitle="Reviewers that click through the admin, not read the code." />
+      <Header items={head} kind="compact" eyebrow="How I Tested It" title="Agents as Users" subtitle="Reviewers that click through the admin, not read the code." />
       {ROLES.map(([name, text], i) => (
         <Node ref={roles[i]}>
           <Box x={150 + i * 412} y={364} w={384} h={250} />

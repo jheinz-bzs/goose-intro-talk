@@ -4,10 +4,10 @@ import {C, Header, Svg, T, enter, hide, leave, loadBrandFonts, rise} from './bra
 import {Box, K, Label, Note, PointCard, stdDashes} from './cmskit';
 
 const STEPS = [
-  {id: 'fts5', label: 'SQLite FTS5', value: 6870, fill: K.next},
-  {id: 'index', label: '+ goose-search', value: 8030, fill: K.blue},
-  {id: 'menu', label: '+ menu cache', value: 24622, fill: K.blue},
-  {id: 'results', label: '+ results in the index', value: 48423, fill: C.cyan},
+  {id: 'fts5', label: "SQLite's built-in search", value: 6870, fill: K.next},
+  {id: 'index', label: '+ my own search engine', value: 8030, fill: K.blue},
+  {id: 'menu', label: '+ cached site menu', value: 24622, fill: K.blue},
+  {id: 'results', label: '+ results stored in the index', value: 48423, fill: C.cyan},
 ];
 const MAX = 48423;
 
@@ -23,14 +23,14 @@ export default makeScene2D(function* (view) {
 
   view.add(
     <Node ref={stage} x={-960} y={-540}>
-      <Header items={head} kind="compact" eyebrow="Optimizing Search" title="Profile First" subtitle="Search took 1 µs of a 150 µs page. So we fixed the page." />
+      <Header items={head} kind="compact" eyebrow="Optimizing the Search Page" title="Profile First" subtitle="The search was 1 µs of a 150 µs page. So I sped up the page." />
       <Node ref={chart}>
         <Box x={150} y={364} w={1080} h={560} />
-        <Label x={190} y={392} text="Searches per second" />
+        <Label x={190} y={392} text="Search pages served per second" />
       </Node>
       {steps.map(step => (
         <Node ref={step.row}>
-          <T text={step.label} x={190} y={step.y + 14} size={26} weight={700} lineHeight={32} />
+          <T text={step.label} x={190} y={step.y + 14} size={24} weight={700} lineHeight={32} />
           <Rect x={640} y={step.y + 8} width={step.width} height={44} radius={10} fill={step.fill} anchor={[-1, -1]} />
           <Svg text={step.value.toLocaleString('en-US')} x={() => 640 + step.width() + 14} y={step.y + 39} size={24} weight={600} opacity={step.shown} />
         </Node>
@@ -39,7 +39,7 @@ export default makeScene2D(function* (view) {
         <PointCard x={1270} y={364} w={500} h={300} eyebrow="Rule" title={"Cache only what's\nsafe"} bullets={['Cleared on every publish', 'Never drafts or previews']} />
       </Node>
       <Node ref={foot}>
-        <Note x={150} y={950} text="4 workers, one repeated query. 60 different queries: 44,814/s." />
+        <Note x={150} y={950} text="Whole search page over HTTP, 4 workers, one repeated query." />
       </Node>
     </Node>,
   );

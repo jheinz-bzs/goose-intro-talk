@@ -5,12 +5,12 @@ import {Bar, Box, K, Pill, reveal, stdDashes} from './cmskit';
 
 // [title, caption, before label, before value, after label, after value, gain]
 const TILES: [string, string, string, number, string, number, string][] = [
-  ['Faster word lookup', 'queries/s, small index', '764k', 764, '1.09M', 1094, '1.4x'],
-  ['Bit-packed postings', 'index size, 100k docs', '159 MB', 159, '127 MB', 127, '-20%'],
-  ['Skip blocks, rarest first', 'blocks read, rare + common', '782', 782, '6', 6, '130x'],
-  ['Prefix bitmap union', 'prefix search, 100k docs', '6.0 ms', 6.0, '1.7 ms', 1.7, '3.5x'],
-  ['NEON unpacking', 'per block, slowest case', '45 ns', 45, '15 ns', 15, '3x'],
-  ['Date range index', 'newest-first, 100k docs', '1,013 µs', 1013, '8 µs', 8, '127x'],
+  ['Faster word lookup', 'searches/s, small index', '764k', 764, '1.09M', 1094, '1.4x'],
+  ['Smaller index', 'index size, 100k pages', '159 MB', 159, '127 MB', 127, '-20%'],
+  ['Rarest word first', 'chunks read, rare + common word', '782', 782, '6', 6, '130x'],
+  ['Faster "starts with"', 'e.g. goo…, 100k pages', '6.0 ms', 6.0, '1.7 ms', 1.7, '3.5x'],
+  ['Faster on Apple chips', 'per chunk, slowest case', '45 ns', 45, '15 ns', 15, '3x'],
+  ['Newest-first sorting', 'newest first, 100k pages', '1,013 µs', 1013, '8 µs', 8, '127x'],
 ];
 
 export default makeScene2D(function* (view) {
@@ -47,7 +47,7 @@ export default makeScene2D(function* (view) {
         );
       })}
       <Node ref={why}>
-        <Pill y={954} text="No malloc per query: its arrays live on Goose's stack and vanish on return." />
+        <Pill y={954} text="No asking the system for memory mid-search. It all lives on Goose's stack." />
       </Node>
     </Node>,
   );

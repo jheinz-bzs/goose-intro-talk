@@ -1,13 +1,12 @@
-import {Node, Rect, makeScene2D} from '@canvas-commons/2d';
+import {Node, Rect, Txt, makeScene2D} from '@canvas-commons/2d';
 import {createRef, createRefArray} from '@canvas-commons/core';
-import {C, Header, T, loadBrandFonts} from './brand';
-import {Arrow, Box, K, Label, Mono, Tile, reveal, stdDashes} from './cmskit';
+import {BODY, C, Header, T, loadBrandFonts} from './brand';
+import {Arrow, Box, K, Label, Tile, reveal, stdDashes} from './cmskit';
 
-const FILES = ['.trm', '.pst', '.pos', '.nrm', '.liv'];
 const FACTS: [string, string][] = [
-  ['Crash-safe', 'Commit point written last. A crash\nleaves the last commit readable.'],
-  ['Deletes', 'A bitmap per segment.\nFiles never change.'],
-  ['Merges', 'Tiered, like Lucene.\nSmall segments roll up.'],
+  ['Crash-proof', 'A crash or power cut can\'t\ncorrupt it. Saved work stays.'],
+  ['Deleting', 'Marks an entry as gone.\nNothing gets rewritten.'],
+  ['Tidying up', 'Small batches get combined\nin the background.'],
 ];
 
 export default makeScene2D(function* (view) {
@@ -22,30 +21,25 @@ export default makeScene2D(function* (view) {
 
   view.add(
     <Node ref={stage} x={-960} y={-540}>
-      <Header items={head} kind="compact" eyebrow="goose-search" title="Built Like Lucene" subtitle="Immutable segments, memory-mapped. Written in Goose, no dependencies." />
+      <Header items={head} kind="compact" eyebrow="goose-search" title="How My Search Works" subtitle="Built the same way as Lucene. Written in Goose." />
       <Node ref={writer}>
-        <Tile x={150} y={420} w={300} h={150} text="Writer" sub="buffers new docs" fill={K.blue} size={30} subSize={20} />
+        <Tile x={150} y={420} w={300} h={150} text="New content" sub="collected as you publish" fill={K.blue} size={30} subSize={20} />
       </Node>
       <Node ref={segments}>
         <Arrow x1={450} x2={540} y={495} />
         <Box x={540} y={380} w={700} h={380} />
-        <Label x={580} y={404} text="Segments, never rewritten" />
+        <Label x={580} y={404} text="Saved in sealed batches" />
         {[1, 2, 3].map((n, i) => (
           <Node>
             <Rect x={580} y={456 + i * 92} width={620} height={76} radius={12} fill={K.code} anchor={[-1, -1]} />
-            <Mono x={600} y={478 + i * 92} text={`_${n}`} size={24} />
-            {FILES.map((file, j) => (
-              <Node>
-                <Rect x={647 + j * 81} y={477 + i * 92} width={63} height={34} radius={8} fill={C.panel} anchor={[-1, -1]} />
-                <Mono x={657 + j * 81} y={482 + i * 92} text={file} size={18} color={K.light} />
-              </Node>
-            ))}
+            <T text={`Batch ${n}`} x={604} y={480 + i * 92} size={26} weight={700} color={C.white} lineHeight={32} />
+            <Txt text="sealed, never edited" x={1176} y={482 + i * 92} anchor={[1, -1]} fontFamily={BODY} fontSize={22} fontWeight={500} fill={K.light} />
           </Node>
         ))}
       </Node>
       <Node ref={readers}>
         <Arrow x1={1240} x2={1330} y={495} />
-        <Tile x={1330} y={420} w={440} h={150} text="Readers" sub="memory-map, any thread" fill={C.cyan} color={C.ink} size={30} subSize={20} />
+        <Tile x={1330} y={420} w={440} h={150} text="Searches" sub="lots at once, no waiting" fill={C.cyan} color={C.ink} size={30} subSize={20} />
       </Node>
       <Node ref={facts}>
         {FACTS.map(([title, text], i) => (

@@ -35,7 +35,7 @@ export default makeScene2D(function* (view) {
 
   view.add(
     <Node ref={stage} x={-960} y={-540}>
-      <Header items={head} kind="compact" eyebrow="The Payoff" title="gweb vs Next.js" subtitle="Same shop. Same machine." />
+      <Header items={head} kind="compact" eyebrow="The Payoff" title="gweb vs Next.js" subtitle="Same shop site. Same machine." />
       <Node ref={cards}>
         <LegendItem x={1544} y={346} color={C.cyan} text="gweb" />
         <LegendItem x={1663} y={346} color={NEXT} text="Next.js" />

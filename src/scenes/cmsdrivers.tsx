@@ -6,7 +6,7 @@ import {PointCard, reveal, stdDashes} from './cmskit';
 const RULES = [
   {id: 'model', x: 150, y: 364, eyebrow: 'Model', title: 'Work like Kentico', bullets: ['Channels, content hub, page builder', 'Not headless']},
   {id: 'split', x: 980, y: 364, eyebrow: 'Split', title: 'Code owns shapes, editors own\ncontent', bullets: ['Types and widgets ship in code', 'Anything an editor tunes lives in the database']},
-  {id: 'runtime', x: 150, y: 694, eyebrow: 'Runtime', title: 'Goose all the way down', bullets: ['Stack, not heap. One binary.', 'Our own libraries over C deps']},
+  {id: 'runtime', x: 150, y: 694, eyebrow: 'Runtime', title: 'Goose all the way down', bullets: ['Stack, not heap. One binary.', 'My own libraries over C deps']},
   {id: 'proof', x: 980, y: 694, eyebrow: 'Proof', title: "Measure, don't guess", bullets: ['Same site on six CMSes', 'Blind UX reviews every release']},
 ];
 

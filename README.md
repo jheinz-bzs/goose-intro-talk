@@ -22,6 +22,25 @@ npm run present    # give the talk: production build, fast load
 
 Requirements: `ffmpeg` (Homebrew path or on `PATH`) and Playwright's Chromium (`npx playwright install chromium`, pinned to playwright 1.58.0). Rerun `npm run present` after changing scenes or notes; scene changes trigger a rerender automatically.
 
+### Windows
+
+In PowerShell, from the repo folder:
+
+```powershell
+winget install --id OpenJS.NodeJS.LTS -e     # Node.js, if you don't have it
+winget install --id Gyan.FFmpeg -e           # ffmpeg, put on PATH
+# open a new PowerShell window so node and ffmpeg are on PATH
+npm install
+npx playwright install chromium
+npm run present
+```
+
+Then open http://localhost:9001/presenter for your console and click **Open audience window** for the slides you share. The first run renders every slide and takes a few minutes. Later runs are quick unless scenes changed.
+
+For another port: `$env:PORT=9002; npm run present` (PowerShell) or `set PORT=9002 && npm run present` (cmd).
+
+If you load the presenter while it is still building, it waits and loads by itself once the slides are ready.
+
 In present mode, Next plays the clip arriving at the next slide; Previous and clicking a slide show that slide's still instantly (no reverse animation). Animations after the last `beginSlide` are not played. `node tools/smoke-present.mjs http://localhost:9001` is a headless check of the presenter/audience sync.
 
 `npm start` keeps rendering live with Canvas Commons (Previews toggle, slower first load) and serves the editor at `/`.

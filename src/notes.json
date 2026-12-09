@@ -7,7 +7,7 @@
       "items": [
         [
           "SAY",
-          "Hi everyone. Before I get into the CMS, I want to give you a quick tour of the language it's built on. It's called Goose. Quick show of hands: who here has fought a borrow checker, or spent a day tuning a garbage collector? Keep that in mind, because Goose takes a different road."
+          "Hi everyone. Most of what I want to show you today is a CMS I built. The catch is it's written in a language that I'm guessing almost nobody in here has used, which means I have to spend a few minutes on that before the CMS makes any sense. Quick show of hands first. Who's fought with a borrow checker? Or lost a day to garbage collector pauses? Okay. Keep that feeling in mind."
         ]
       ],
       "tips": [
@@ -21,7 +21,7 @@
       "items": [
         [
           "SAY",
-          "Goose is a systems language. The pitch is three things. It runs about as fast as C. It has no garbage collector. And it's memory-safe by default. Here's hello world: one function, one print. If you've written C, Rust or Go, this already looks familiar."
+          "Goose is a small systems language. I didn't make it, by the way. I'll tell you who did in a minute. What it promises is C-level speed and memory safety with no garbage collector, which is the combination we're usually told we don't get to have. The code itself looks pretty ordinary. If you can read C or Rust you can read what's on the screen."
         ]
       ],
       "tips": [
@@ -35,11 +35,85 @@
         ]
       ]
     },
+    "wouter:intro": {
+      "items": [
+        [
+          "SAY",
+          "Before the internals, a quick word on who actually made this, because his background kind of explains the whole language."
+        ]
+      ],
+      "tips": []
+    },
+    "wouter:wasm": {
+      "items": [
+        [
+          "SAY",
+          "His name is Wouter van Oortmerssen, and the thing I'd lead with is that he was on Google's WebAssembly team. He's one of the people who actually built it. He led the proposal that gives WebAssembly 64-bit memory, so programs can use more than four gigs, and that's now part of WebAssembly 3.0. So when he says a language can be fast and still run everywhere, I tend to believe him."
+        ]
+      ],
+      "tips": [
+        [
+          "Source",
+          "WebAssembly CG meeting notes, 2020-09-29: he took over as champion of the Memory64 proposal. Memory64 shipped in Wasm 3.0 (2025). His site says he was at Google \"working on WebAssembly\"."
+        ]
+      ]
+    },
+    "wouter:farcry": {
+      "items": [
+        [
+          "SAY",
+          "Before that he was at Crytek, working on the original CryEngine, the engine behind the first Far Cry. Core engine stuff, the multiplayer, and he wrote the scripting language it used."
+        ]
+      ],
+      "tips": [
+        [
+          "Source",
+          "strlen.com."
+        ]
+      ]
+    },
+    "wouter:more": {
+      "items": [
+        [
+          "SAY",
+          "He's also done engine and language work for Maxis on SimCity and for Gearbox on Borderlands 2. And at Google, besides WebAssembly, he made FlatBuffers, which you've probably used without knowing it."
+        ]
+      ],
+      "tips": [
+        [
+          "Source",
+          "strlen.com: consulting clients include Maxis (SimCity) and Gearbox (Borderlands 2)."
+        ]
+      ]
+    },
+    "wouter:now": {
+      "items": [
+        [
+          "SAY",
+          "Now he runs his own game studio, VoxRay Games. He designed Goose years ago and started on it, but running a studio meant he never had the time to finish it."
+        ]
+      ],
+      "tips": []
+    },
+    "wouter:design": {
+      "items": [
+        [
+          "SAY",
+          "And here's the part I find interesting. The design is his, but the compiler was written by Claude Fable, working from that design. He calls it an experiment in using AI to build a new language rather than copy an existing one. Which, honestly, is a big part of why I wanted to try building things on it."
+        ]
+      ],
+      "tips": [
+        [
+          "Source",
+          "Goose SDK README, Authors and History & Use of AI sections."
+        ]
+      ]
+    },
     "pipeline:source": {
       "items": [
         [
           "SAY",
-          "So how does it actually build? You start with plain Goose source, in a dot goose file."
+          "How it builds is kind of boring, and I mean that as a compliment. You write your Goose source..."
         ]
       ]
     },
@@ -47,7 +121,7 @@
       "items": [
         [
           "SAY",
-          "The Goose compiler turns your whole program into one C file."
+          "...and the compiler turns it into C. One C file. It doesn't have some fancy back end of its own."
         ]
       ],
       "tips": [
@@ -61,7 +135,7 @@
       "items": [
         [
           "SAY",
-          "Then a normal C compiler, like clang, turns that into a native program. So Goose gets the speed of C for free, and it gets out of the way."
+          "Then a regular C compiler takes it from there, so you get all the optimization work people have been pouring into C compilers for decades, pretty much for free."
         ]
       ],
       "tips": [
@@ -75,7 +149,7 @@
       "items": [
         [
           "SAY",
-          "Now the interesting part: memory. Most languages split memory into a stack and a heap. The heap is the messy part. Either a garbage collector cleans it up, or you free it by hand and hope you got it right."
+          "Memory is the part I find really interesting. In most languages you've got a stack and a heap, and the heap is where a lot of the pain comes from, because somebody has to clean it up. If a collector does it you get pauses. If you do it by hand, well, sooner or later you get it wrong and something crashes."
         ]
       ]
     },
@@ -83,7 +157,7 @@
       "items": [
         [
           "SAY",
-          "Goose starts from the same picture."
+          "Goose starts out looking like the same picture."
         ]
       ]
     },
@@ -91,7 +165,7 @@
       "items": [
         [
           "SAY",
-          "But instead of one stack, it uses stacks, plural."
+          "Except it leans really hard on the stack. And you actually get more than one of them."
         ]
       ]
     },
@@ -99,7 +173,7 @@
       "items": [
         [
           "SAY",
-          "And it gets rid of the heap completely. Memory is handed out in order, and it's given back the moment a block of code ends. That's the whole model."
+          "And then the heap just goes away. Which sounds like it can't possibly work, I know. Give me a couple of slides on why it does."
         ]
       ],
       "tips": [
@@ -113,7 +187,7 @@
       "items": [
         [
           "SAY",
-          "Why does that matter? First, allocating is cheap. New data just goes on top of the stack, like adding a plate to a pile."
+          "First off, getting memory costs almost nothing. Nobody goes hunting for a free block, the new thing just goes on top. Stacking plates, like it says there."
         ]
       ]
     },
@@ -121,7 +195,7 @@
       "items": [
         [
           "SAY",
-          "Second, cleanup is automatic. When a block ends, its memory is gone. There's no collector running in the background, and no pauses."
+          "Giving it back is the same deal. A block of code finishes and everything it made is gone in one go, so there's nothing to keep track of and nothing for a collector to do."
         ]
       ]
     },
@@ -129,7 +203,25 @@
       "items": [
         [
           "SAY",
-          "Third, data never moves. So a reference you hold stays valid. Simpler memory, faster programs, no pauses."
+          "And data never moves. That one's easy to skim past, but it means if you're holding a reference to something, the reference stays good, and a whole family of bugs just can't come up."
+        ]
+      ]
+    },
+    "heap:where": {
+      "items": [
+        [
+          "SAY",
+          "And if you're wondering where these stacks actually live, since there's no heap. Each one is one big contiguous block the program reserves from the operating system when it starts, a couple of gigs of addresses by default. That sounds like a lot, but reserving addresses is basically free. Real memory only gets used as the stack fills in, so a stack that never grows past a few kilobytes only ever costs a few kilobytes. And because the whole block is reserved up front, it never has to move to grow."
+        ]
+      ],
+      "tips": [
+        [
+          "Numbers",
+          "2 GB reserved per data stack by default (--stack-reserve), plus a 1 MB unmapped guard gap. Not malloc: the runtime maps the region directly. Several stacks per thread, each its own block."
+        ],
+        [
+          "Source",
+          "Goose spec section 1.2, implementation notes section 7."
         ]
       ]
     },
@@ -137,7 +229,7 @@
       "items": [
         [
           "SAY",
-          "Being safe means the compiler stops whole classes of bugs. If a value might be missing, you have to check it before you use it. No null crashes. And every array access is bounds-checked."
+          "Then the compiler is strict about the stuff that usually bites. If a value might be missing you have to check it before you use it, so the classic null crash is out. Reading past the end of an array, same thing, every access gets checked."
         ]
       ],
       "tips": [
@@ -155,7 +247,7 @@
       "items": [
         [
           "SAY",
-          "A reference can't outlive the data it points at, so there are no dangling pointers. And threads don't share memory. They pass messages, so there are no data races. All of this is caught at compile time, before your program ever runs."
+          "It covers the scarier ones as well. A reference can't outlive the thing it points at, and threads don't share memory at all, they pass messages to each other. You hear about all of these from the compiler, which is a lot nicer than hearing about them in a support ticket."
         ]
       ],
       "tips": [
@@ -169,7 +261,7 @@
       "items": [
         [
           "SAY",
-          "Okay, but is it actually fast? These numbers are from the public Goose benchmarks, against C++ and Rust. On the left, anything past one x means Goose wins."
+          "The obvious worry is what all that safety costs you. These numbers aren't mine, I should say. They come from the language's own public benchmarks, and they're against C++ and Rust, which is about the toughest company you could pick."
         ]
       ],
       "tips": [
@@ -183,7 +275,13 @@
       "items": [
         [
           "SAY",
-          "On the right is memory for sixteen million records. Everyday C++, the way most people write it, uses 713 megabytes."
+          "This one's a memory test with sixteen million records. First bar is C++ the way most of us would write it on a normal day."
+        ]
+      ],
+      "tips": [
+        [
+          "Numbers",
+          "Everyday C++: 713 MB for 16M records."
         ]
       ]
     },
@@ -191,7 +289,13 @@
       "items": [
         [
           "SAY",
-          "Expert, hand-tuned C++ gets that down to 557."
+          "C++ again, only this time written by somebody who really knows what they're doing."
+        ]
+      ],
+      "tips": [
+        [
+          "Numbers",
+          "Expert C++: 557 MB."
         ]
       ]
     },
@@ -199,7 +303,13 @@
       "items": [
         [
           "SAY",
-          "Safe Rust lands at 593. Same neighborhood."
+          "And Rust, which is what people usually say when you ask for fast and safe."
+        ]
+      ],
+      "tips": [
+        [
+          "Numbers",
+          "Safe Rust: 593 MB."
         ]
       ]
     },
@@ -207,7 +317,13 @@
       "items": [
         [
           "SAY",
-          "And Goose does it in 149 megabytes. About a quarter of everyone else. So: fast, and lean."
+          "Then Goose. That little bar. It's using something like a quarter of the memory the others do, so in this test at least, being safe didn't cost anything. It came out ahead, and it's a bit faster too if you look at the card on the side."
+        ]
+      ],
+      "tips": [
+        [
+          "Numbers",
+          "Goose: 149 MB, about a quarter of the others. Speed card: 3.54x faster than everyday C++, 1.26x expert C++, 1.19x safe Rust."
         ]
       ]
     },
@@ -215,7 +331,7 @@
       "items": [
         [
           "SAY",
-          "So naturally I wondered: fast language, fast web server? I built one and load-tested it. On the left is a todo API under load. On the right is how many requests fail."
+          "That's about where I got hooked. I do web work for a living, so naturally the first thing I wanted to know was what a web server on this would look like. I built one, and then I threw load at it next to the stuff I normally use. One worker each, all on the same machine."
         ]
       ],
       "tips": [
@@ -229,7 +345,13 @@
       "items": [
         [
           "SAY",
-          "Flask, a typical Python server, tops out around two and a half thousand requests a second."
+          "Python first, with Flask, since plenty of people start out there."
+        ]
+      ],
+      "tips": [
+        [
+          "Numbers",
+          "Flask: about 2.5k req/s."
         ]
       ]
     },
@@ -237,7 +359,13 @@
       "items": [
         [
           "SAY",
-          "Express on Node does about fifty-nine thousand. Flask is now basically flat on the floor."
+          "Then Node with Express, which is probably what a lot of us reach for without thinking about it. You can see Flask pretty much vanish once this bar shows up."
+        ]
+      ],
+      "tips": [
+        [
+          "Numbers",
+          "Express: about 59k req/s."
         ]
       ]
     },
@@ -245,7 +373,13 @@
       "items": [
         [
           "SAY",
-          "And Goose does about a hundred and seventy-eight thousand. That's three times Express."
+          "And Goose, same test. Roughly three times what Express did."
+        ]
+      ],
+      "tips": [
+        [
+          "Numbers",
+          "Goose: about 178k req/s, about 3x Express."
         ]
       ]
     },
@@ -253,10 +387,14 @@
       "items": [
         [
           "SAY",
-          "Now let's look at failures at five hundred twelve clients. Flask drops sixty-three to sixty-five percent of requests."
+          "Honestly though, raw speed is the less interesting half for me. I care more about what happens when things get busy. This is 512 clients at once, and with Flask most of the requests just fail."
         ]
       ],
       "tips": [
+        [
+          "Numbers",
+          "512 clients. Flask fails 63 to 65 percent."
+        ],
         [
           "Source",
           "goose-bench results/SUMMARY.md, failed requests with keep-alive."
@@ -267,7 +405,13 @@
       "items": [
         [
           "SAY",
-          "Express drops twenty-one to thirty-four percent."
+          "Express does a lot better. It's still turning away somewhere between a fifth and a third of them, though."
+        ]
+      ],
+      "tips": [
+        [
+          "Numbers",
+          "Express fails 21 to 34 percent."
         ]
       ]
     },
@@ -275,7 +419,13 @@
       "items": [
         [
           "SAY",
-          "Goose drops zero. Not one request."
+          "Goose didn't drop any. Zero. Seeing that is what made me want to build something real on it."
+        ]
+      ],
+      "tips": [
+        [
+          "Numbers",
+          "Goose: 0 failed requests."
         ]
       ]
     },
@@ -283,7 +433,7 @@
       "items": [
         [
           "SAY",
-          "That web server grew into a framework called gweb, and the CMS I'm about to show you is built on it. So here's gweb in a few quick slides."
+          "That server grew into a framework. It's called gweb, and the CMS runs on it, so I'll do a few quick slides here or the rest won't make much sense."
         ]
       ],
       "tips": [
@@ -297,7 +447,7 @@
       "items": [
         [
           "SAY",
-          "You write your pages in HTML, and your data code in Goose."
+          "If you've built web apps before, this split is going to feel normal. Your pages are HTML, and the logic behind them is written in Goose."
         ]
       ]
     },
@@ -305,7 +455,7 @@
       "items": [
         [
           "SAY",
-          "gweb compiles all of it together."
+          "Where it gets different is the next step. Normally you'd end up with a pile of files that some server reads and interprets..."
         ]
       ]
     },
@@ -313,7 +463,7 @@
       "items": [
         [
           "SAY",
-          "And what comes out is one native binary."
+          "...and here the whole thing gets compiled into one program."
         ]
       ]
     },
@@ -321,7 +471,7 @@
       "items": [
         [
           "SAY",
-          "No runtime to install, no node modules folder. You copy one file to a server and run it."
+          "Which makes deploying kind of anticlimactic. You copy one file over and run it. There's no runtime version on the server that has to match, and no node_modules to install."
         ]
       ]
     },
@@ -329,7 +479,7 @@
       "items": [
         [
           "SAY",
-          "Routing is folders. A folder under app is a route, the same idea as Next.js. Folders in, one binary out."
+          "For routing I really didn't want to make people learn something new, so I borrowed the folder convention from Next.js. Whatever your folders look like under app, those are your URLs."
         ]
       ]
     },
@@ -337,7 +487,7 @@
       "items": [
         [
           "SAY",
-          "So what happens when a request comes in?"
+          "I want to follow one request all the way through, because it shows where the speed comes from."
         ]
       ]
     },
@@ -345,7 +495,7 @@
       "items": [
         [
           "SAY",
-          "A browser asks for a page."
+          "Somebody's browser asks for a page."
         ]
       ]
     },
@@ -353,7 +503,7 @@
       "items": [
         [
           "SAY",
-          "Step one, the binary finds the page that matches the URL."
+          "The program already knows every page it has. They all got baked in at build time, so it doesn't go looking on disk for anything."
         ]
       ]
     },
@@ -361,7 +511,7 @@
       "items": [
         [
           "SAY",
-          "Step two, it loads the data. That's just a normal Goose function, called load, in page dot goose."
+          "It grabs whatever data the page needs. That part is just a function you write, a plain one, there's no magic in it."
         ]
       ]
     },
@@ -369,7 +519,7 @@
       "items": [
         [
           "SAY",
-          "Step three, it fills in the template. Anything in curly braces is a Goose expression."
+          "Then the data gets dropped into the page. Those bits in curly braces are real code, by the way, and the compiler checks them."
         ]
       ]
     },
@@ -377,7 +527,7 @@
       "items": [
         [
           "SAY",
-          "And the finished HTML goes back to the browser."
+          "And HTML goes back out. Native code the whole way through."
         ]
       ]
     },
@@ -385,7 +535,7 @@
       "items": [
         [
           "SAY",
-          "The key thing: templates are compiled into the binary. So if you typo a field name, the build fails. Your users never see a broken page."
+          "This is probably my favorite thing about it. Since the templates are compiled, if I typo a field name the build fails right there on my machine. In most stacks that kind of typo turns up later, as a blank spot on a live page that somebody else finds for you."
         ]
       ]
     },
@@ -393,7 +543,7 @@
       "items": [
         [
           "SAY",
-          "Next, interactivity. Most of a page is just HTML. Only a few parts actually need to react."
+          "The thing everybody asks about next is interactivity. My view, for what it's worth, is that most of a page doesn't need any."
         ]
       ]
     },
@@ -401,7 +551,7 @@
       "items": [
         [
           "SAY",
-          "Here's a page that's mostly static."
+          "Take a typical page like this one. Nearly all of it is just content sitting there."
         ]
       ]
     },
@@ -409,7 +559,7 @@
       "items": [
         [
           "SAY",
-          "One piece of it is a component: a little counter button."
+          "And then there's one little piece that has to react to the user."
         ]
       ]
     },
@@ -417,7 +567,7 @@
       "items": [
         [
           "SAY",
-          "Click it, and only the number changes. Nothing else on the page gets touched."
+          "Click it and only that number changes. Nothing else on the page gets touched, and none of that other content had to load a framework just to sit there being text."
         ]
       ]
     },
@@ -425,7 +575,7 @@
       "items": [
         [
           "SAY",
-          "One component source becomes two outputs. The server renders the first HTML, so the page shows up instantly. The browser gets a small piece of JavaScript just for that component."
+          "What's going on underneath is the server sends real HTML straight away, so the page shows up quickly. After that the browser gets a small bit of JavaScript that belongs to that one component."
         ]
       ]
     },
@@ -433,7 +583,7 @@
       "items": [
         [
           "SAY",
-          "Reactivity is compiled. gweb knows at build time which parts depend on which state, so only what changed updates."
+          "The reactivity gets worked out at compile time. The compiler already knows which things depend on which, so there's no diffing going on in the browser."
         ]
       ]
     },
@@ -441,7 +591,7 @@
       "items": [
         [
           "SAY",
-          "Here's the whole component. One state variable, one function, one button. That at-state is what makes it reactive. If you've used Svelte, this will feel familiar."
+          "That's the whole component, what's on screen right now. If you've used Svelte it'll look familiar. You mark a variable as state and the button keeps itself current."
         ]
       ]
     },
@@ -449,10 +599,14 @@
       "items": [
         [
           "SAY",
-          "And the runtime the browser downloads is about two kilobytes, gzipped. So that's gweb. Now, how does it compare?"
+          "And the runtime the browser downloads for this is about two kilobytes, gzipped. Most images on a page are bigger than that. Which is all very nice on a slide, but I wanted to see how it holds up against something real."
         ]
       ],
       "tips": [
+        [
+          "Numbers",
+          "About 2 KB gzipped."
+        ],
         [
           "Check before quoting",
           "Core runtime is 2,131 B gzip per the coordinator brief; not re-measured."
@@ -463,7 +617,7 @@
       "items": [
         [
           "SAY",
-          "I built the same shop site twice: once in gweb, once in Next.js. Same machine, one worker each."
+          "So I built the same small shop site two times, once in gweb and once in Next.js, and ran them next to each other on the same machine. One worker each, to keep it fair per core."
         ]
       ]
     },
@@ -471,7 +625,13 @@
       "items": [
         [
           "SAY",
-          "Requests per second. Next.js serves about thirteen and a half thousand."
+          "Traffic first, meaning how many requests each one can take. This is Next.js."
+        ]
+      ],
+      "tips": [
+        [
+          "Numbers",
+          "Next.js: 13.6k req/s."
         ]
       ]
     },
@@ -479,7 +639,13 @@
       "items": [
         [
           "SAY",
-          "gweb serves two hundred twenty-three thousand. To be fair, production Node usually runs several workers, so the gap shrinks on a bigger box. But one-for-one, that's the difference."
+          "And that's gweb. I do need to be straight with you about this one. In production you'd run Node with several workers across your cores, so the gap you'd see in real life is smaller than this bar makes it look. Core for core, though, that's what I measured."
+        ]
+      ],
+      "tips": [
+        [
+          "Numbers",
+          "gweb: 223k req/s, one worker each."
         ]
       ]
     },
@@ -487,7 +653,13 @@
       "items": [
         [
           "SAY",
-          "Memory at idle. Next.js sits at a hundred and five megabytes."
+          "Memory next. This is each one just sitting idle, waiting for a request."
+        ]
+      ],
+      "tips": [
+        [
+          "Numbers",
+          "Next.js idle: 105 MB."
         ]
       ]
     },
@@ -495,7 +667,13 @@
       "items": [
         [
           "SAY",
-          "gweb sits at two."
+          "If you pay for hosting by the gigabyte, this is the one you'd care about. Or if you want to cram a lot of small sites onto one box."
+        ]
+      ],
+      "tips": [
+        [
+          "Numbers",
+          "gweb idle: 2 MB."
         ]
       ]
     },
@@ -503,7 +681,13 @@
       "items": [
         [
           "SAY",
-          "Startup time. Next.js takes about two hundred sixty-seven milliseconds."
+          "Startup time."
+        ]
+      ],
+      "tips": [
+        [
+          "Numbers",
+          "Next.js: 267 ms."
         ]
       ]
     },
@@ -511,7 +695,13 @@
       "items": [
         [
           "SAY",
-          "gweb starts in six."
+          "A few milliseconds, so you basically don't notice a cold start. Handy if you scale down to zero."
+        ]
+      ],
+      "tips": [
+        [
+          "Numbers",
+          "gweb: 6 ms."
         ]
       ]
     },
@@ -519,7 +709,13 @@
       "items": [
         [
           "SAY",
-          "And deploy size. Next.js ships three hundred seventy-five megabytes."
+          "And the last one is how much stuff you have to ship to the server."
+        ]
+      ],
+      "tips": [
+        [
+          "Numbers",
+          "Next.js: 375 MB."
         ]
       ]
     },
@@ -527,7 +723,13 @@
       "items": [
         [
           "SAY",
-          "gweb ships less than half a megabyte. A fast language gives you a fast, tiny web server."
+          "Under half a megabyte. Anyway, that's the foundation, and it's about as much framework talk as I wanted to do. On to the thing I came here for."
+        ]
+      ],
+      "tips": [
+        [
+          "Numbers",
+          "gweb: 0.4 MB."
         ]
       ]
     },
@@ -535,7 +737,7 @@
       "items": [
         [
           "SAY",
-          "So that's Goose and gweb. Now the thing I actually came to show you: a full CMS built on top of them."
+          "At that point I had a fast language and a fast framework, and what I work with every day is a CMS. So, yeah. I built one."
         ]
       ],
       "tips": []
@@ -544,7 +746,7 @@
       "items": [
         [
           "SAY",
-          "goose-cms works like Kentico."
+          "This is goose-cms. Anyone who's worked in Kentico is going to recognize a lot of it, and I did that on purpose."
         ]
       ],
       "tips": []
@@ -553,7 +755,7 @@
       "items": [
         [
           "SAY",
-          "You describe content in code: fields in a Goose file, markup in HTML."
+          "Developers describe the content in code. What fields a thing has, and then the markup for how it looks."
         ]
       ],
       "tips": []
@@ -562,7 +764,7 @@
       "items": [
         [
           "SAY",
-          "The CMS turns that into forms, a page builder and pickers."
+          "The CMS takes that and builds what editors need out of it. Nobody sits there hand-building an editing form."
         ]
       ],
       "tips": []
@@ -571,7 +773,7 @@
       "items": [
         [
           "SAY",
-          "Editors get an admin at /admin."
+          "And editors get a normal admin that they log into, at slash admin."
         ]
       ],
       "tips": []
@@ -580,7 +782,7 @@
       "items": [
         [
           "SAY",
-          "Why build it? We wanted Kentico's model without its weight."
+          "As for why I'd build a CMS at all when there are plenty out there already, I like how Kentico works, and I wanted that way of working without the weight it comes with."
         ]
       ],
       "tips": []
@@ -589,7 +791,7 @@
       "items": [
         [
           "SAY",
-          "And it all compiles into the same single binary."
+          "It all still ends up as that single program from before. The CMS is a package inside a gweb app, there's no separate thing to run."
         ]
       ],
       "tips": []
@@ -598,7 +800,7 @@
       "items": [
         [
           "SAY",
-          "Every decision came back to four rules."
+          "I held myself to four rules on this, and pretty much every design decision ended up coming back to one of them."
         ]
       ],
       "tips": []
@@ -607,7 +809,7 @@
       "items": [
         [
           "SAY",
-          "Work like Kentico, because that's what our editors and clients know."
+          "First one, it should work like Kentico. That's what the editors and clients I deal with already know, and I didn't want to have to retrain anybody. So there's a page builder and a content hub, and it isn't headless."
         ]
       ],
       "tips": []
@@ -616,7 +818,7 @@
       "items": [
         [
           "SAY",
-          "Code owns the shapes, editors own the content."
+          "Second, developers own the structure and editors own the content. Types and widgets ship in code, and anything an editor is supposed to tune lives in the database. An editor can't accidentally break the shape of the site that way, and I don't have to go touch content to ship a change."
         ]
       ],
       "tips": []
@@ -625,7 +827,7 @@
       "items": [
         [
           "SAY",
-          "Stay true to Goose: stack over heap, one binary, our own libraries."
+          "Third is stay true to Goose. If I needed a library, I'd write it in Goose before I'd bolt on some big C dependency."
         ]
       ],
       "tips": []
@@ -634,7 +836,7 @@
       "items": [
         [
           "SAY",
-          "And measure everything instead of guessing."
+          "And the fourth one is don't guess. If I'm going to stand up here and say it's faster or easier to use, I want a measurement behind that. Which, fair warning, is why there are some benchmark slides coming."
         ]
       ],
       "tips": []
@@ -643,7 +845,7 @@
       "items": [
         [
           "SAY",
-          "If you know Kentico, this looks familiar."
+          "Here's what I took from Kentico, more or less directly."
         ]
       ],
       "tips": []
@@ -652,7 +854,7 @@
       "items": [
         [
           "SAY",
-          "A page type has areas."
+          "A page type gives you the big areas of the page."
         ]
       ],
       "tips": []
@@ -661,7 +863,7 @@
       "items": [
         [
           "SAY",
-          "Areas hold sections, and sections have zones."
+          "Editors drop layout sections into those. A two-column row, say."
         ]
       ],
       "tips": []
@@ -670,7 +872,7 @@
       "items": [
         [
           "SAY",
-          "Zones hold widgets."
+          "And the widgets go inside the sections, things like a hero or a call to action. Where it differs from Kentico is that every one of these pieces is defined in code, so it all sits in source control with the rest of the site."
         ]
       ],
       "tips": []
@@ -679,7 +881,7 @@
       "items": [
         [
           "SAY",
-          "Channels, the content hub, taxonomies and search indexes all came straight from it."
+          "A bunch of the bigger features came along too. Several sites under one admin, reusable items and media, and so on down the list. If you know Kentico, none of these words are new to you."
         ]
       ],
       "tips": []
@@ -688,7 +890,7 @@
       "items": [
         [
           "SAY",
-          "Here is a whole widget."
+          "Let me show what building one of those widgets looks like, since that's the day to day for a developer."
         ]
       ],
       "tips": []
@@ -697,7 +899,7 @@
       "items": [
         [
           "SAY",
-          "A struct of fields and a template."
+          "Two small files. One says which fields the widget has, and the other one is the markup."
         ]
       ],
       "tips": []
@@ -706,7 +908,7 @@
       "items": [
         [
           "SAY",
-          "That struct is the form editors see, labels and help text included."
+          "And from just that, editors get a proper form with labels and help text. There's no separate setup step in the admin for it."
         ]
       ],
       "tips": []
@@ -715,7 +917,7 @@
       "items": [
         [
           "SAY",
-          "Because it's all compiled, a wrong field name in a template fails the build, with the field list in the error, instead of showing a blank page in production."
+          "Same idea as the templates earlier. If I misspell a field the build stops and tells me, and it lists the fields it was expecting, which is handy. So you don't end up hearing from a client that a section went blank."
         ]
       ],
       "tips": []
@@ -724,7 +926,7 @@
       "items": [
         [
           "SAY",
-          "Editors work on the real page."
+          "Over to the editor side, because if editors don't like using a CMS, it doesn't much matter how fast it is."
         ]
       ],
       "tips": []
@@ -733,7 +935,7 @@
       "items": [
         [
           "SAY",
-          "The page itself is in the middle."
+          "Editors work on the actual page. What they see while they're editing is the page itself, and they click on the thing they want to change."
         ]
       ],
       "tips": []
@@ -742,7 +944,7 @@
       "items": [
         [
           "SAY",
-          "The tree is on the left."
+          "The site's pages are in a tree down the left, so getting around is easy."
         ]
       ],
       "tips": []
@@ -751,7 +953,7 @@
       "items": [
         [
           "SAY",
-          "Settings for whatever you clicked are on the right."
+          "And whatever you've clicked on, its settings open up on the right."
         ]
       ],
       "tips": []
@@ -760,7 +962,7 @@
       "items": [
         [
           "SAY",
-          "Drafts are shared live between editors, nothing goes live until Publish, and every version is kept."
+          "A couple of other things. Two people can be in the same draft at the same time and see each other's changes as they happen. Nothing goes live until somebody hits Publish, and the old versions are all kept, so you can go back if a change turns out to be a mistake. There's a media library in there too."
         ]
       ],
       "tips": []
@@ -769,7 +971,7 @@
       "items": [
         [
           "SAY",
-          "One app can serve several sites."
+          "Something that comes up a lot in agency work is running several sites off one install."
         ]
       ],
       "tips": []
@@ -778,7 +980,7 @@
       "items": [
         [
           "SAY",
-          "It picks the site by the host name."
+          "The app looks at the domain the visitor came in on and serves whichever site that is."
         ]
       ],
       "tips": []
@@ -787,7 +989,7 @@
       "items": [
         [
           "SAY",
-          "They share one binary."
+          "All the sites run inside the same program..."
         ]
       ],
       "tips": []
@@ -796,7 +998,7 @@
       "items": [
         [
           "SAY",
-          "And one SQLite file."
+          "...and they share one database file."
         ]
       ],
       "tips": []
@@ -805,7 +1007,7 @@
       "items": [
         [
           "SAY",
-          "So content can be reused across sites."
+          "Because of that, a page or an image can be shared between sites, and so can reusable items. Nobody has to copy and paste between them."
         ]
       ],
       "tips": []
@@ -814,7 +1016,7 @@
       "items": [
         [
           "SAY",
-          "When the CMS needed something, we wrote a Goose library instead of pulling in a C one."
+          "Remember rule three, stay true to Goose. This is what it turned into in practice."
         ]
       ],
       "tips": []
@@ -823,7 +1025,7 @@
       "items": [
         [
           "SAY",
-          "Search, images and storage. The search index works like Lucene; more on that next."
+          "Search I wrote myself in Goose, and that one turned into a whole project of its own, I'll come back to it in a minute. Image handling and file storage are mine as well."
         ]
       ],
       "tips": []
@@ -832,7 +1034,7 @@
       "items": [
         [
           "SAY",
-          "Unicode, the SQLite store, and Postgres coming next."
+          "Same goes for text handling and the database layer. Postgres is the next one on the list."
         ]
       ],
       "tips": []
@@ -841,7 +1043,7 @@
       "items": [
         [
           "SAY",
-          "And the house rule held: keep data on the stack, use the heap only when nothing else works."
+          "That way the whole thing lives by Goose's memory rules, with data on the stack wherever it can be. The only outside C code left in there is SQLite and libcurl."
         ]
       ],
       "tips": []
@@ -850,7 +1052,7 @@
       "items": [
         [
           "SAY",
-          "Search works like Kentico."
+          "Okay, search. I'm going to spend a few slides on it, partly because it's a decent picture of how the whole project went."
         ]
       ],
       "tips": []
@@ -859,7 +1061,7 @@
       "items": [
         [
           "SAY",
-          "An admin makes as many indexes as they need: which sites, which branches of the page tree, which types."
+          "On the admin side it works like Kentico does. You make as many search indexes as you want and decide what goes into each one."
         ]
       ],
       "tips": []
@@ -868,7 +1070,7 @@
       "items": [
         [
           "SAY",
-          "And per field: whether it's searched, how much it weighs, and what it shows as."
+          "You choose which fields count and how much. A hit in the title ought to beat one that's buried down in the body somewhere."
         ]
       ],
       "tips": []
@@ -877,7 +1079,7 @@
       "items": [
         [
           "SAY",
-          "Then pick the engine: SQLite FTS5, or our own goose-search. Same hits, same order either way."
+          "Then you pick an engine. There's the full text search built into SQLite, or there's the one I wrote. You get the same hits in the same order from both, and the tests check that on every change."
         ]
       ],
       "tips": []
@@ -886,7 +1088,7 @@
       "items": [
         [
           "SAY",
-          "Rebuilds happen in the background, so search never goes dark."
+          "Rebuilds run in the background. The old index keeps answering until the new one is ready, so visitors never hit a moment where search is down."
         ]
       ],
       "tips": []
@@ -895,7 +1097,7 @@
       "items": [
         [
           "SAY",
-          "goose-search is built the way Lucene is."
+          "For the engine itself I didn't try to invent anything. I copied the design of Lucene, which is one of the big well-known search engines. It's been around for twenty-some years and it works, so why not."
         ]
       ],
       "tips": []
@@ -904,7 +1106,7 @@
       "items": [
         [
           "SAY",
-          "A writer buffers new documents."
+          "The idea is pretty simple. When you publish, the new content gets collected up for a moment..."
         ]
       ],
       "tips": []
@@ -913,7 +1115,7 @@
       "items": [
         [
           "SAY",
-          "It flushes them into segments that are never rewritten."
+          "...and then saved as a batch. And once a batch is saved it's sealed. Nobody ever goes back and edits it."
         ]
       ],
       "tips": []
@@ -922,7 +1124,7 @@
       "items": [
         [
           "SAY",
-          "Readers memory-map them, so any thread can search them."
+          "That's the trick, really. Since nothing ever changes underneath them, a whole bunch of searches can read at the same time without waiting on each other or tripping over an edit in progress."
         ]
       ],
       "tips": []
@@ -931,75 +1133,21 @@
       "items": [
         [
           "SAY",
-          "Deletes are a bitmap, merges roll small segments into bigger ones, and the commit point is written last, so a crash never leaves a broken index."
-        ]
-      ],
-      "tips": []
-    },
-    "cmssearchprofile:intro": {
-      "items": [
-        [
-          "SAY",
-          "Before optimizing anything, we profiled."
-        ]
-      ],
-      "tips": []
-    },
-    "cmssearchprofile:fts5": {
-      "items": [
-        [
-          "SAY",
-          "On SQLite FTS5, 92 percent of a search was SQLite overhead."
-        ]
-      ],
-      "tips": []
-    },
-    "cmssearchprofile:index": {
-      "items": [
-        [
-          "SAY",
-          "So we built goose-search, and the page got only about 15 percent faster. The index answered in a microsecond; the rest of the 150 was the page."
-        ]
-      ],
-      "tips": []
-    },
-    "cmssearchprofile:menu": {
-      "items": [
-        [
-          "SAY",
-          "So we fixed the page. Caching the menu tripled it."
-        ]
-      ],
-      "tips": []
-    },
-    "cmssearchprofile:results": {
-      "items": [
-        [
-          "SAY",
-          "Keeping everything a result needs in the index doubled it again. Six thousand searches a second became forty-eight thousand."
+          "And a few nice things fall out of that. If the server crashes or loses power, the index doesn't get corrupted, you're just back to the last save. Deleting something only marks it as gone. And in the background, small batches get combined into bigger ones so it stays quick."
         ]
       ],
       "tips": [
         [
-          "Source",
-          "2026-11-20/21 runs (r21 to r23). Repeated query; the 60-query mix is 44,814/s."
+          "If asked",
+          "Batches are Lucene \"segments\", memory-mapped by readers. Deletes are a bitmap per segment. Merges are tiered, like Lucene. The commit point is written last."
         ]
       ]
-    },
-    "cmssearchprofile:rule": {
-      "items": [
-        [
-          "SAY",
-          "The rule: cache only what's safe. Cleared on every publish, never drafts or previews."
-        ]
-      ],
-      "tips": []
     },
     "cmssearchtuning:intro": {
       "items": [
         [
           "SAY",
-          "In the library we tried Lucene's tricks and a few of our own, benchmarking each one before and after."
+          "With that design in place, I went and tuned the engine. Each idea got measured by itself, before and after, and the ones that didn't pay off I threw out."
         ]
       ],
       "tips": []
@@ -1008,10 +1156,14 @@
       "items": [
         [
           "SAY",
-          "A faster word lookup."
+          "Looking up a word got quicker."
         ]
       ],
       "tips": [
+        [
+          "Numbers",
+          "764k to 1.09M lookups/s (1.4x)."
+        ],
         [
           "Note",
           "The 1.4x includes a few smaller tweaks from the same round."
@@ -1022,52 +1174,81 @@
       "items": [
         [
           "SAY",
-          "Bit-packing made the index a fifth smaller."
+          "The index shrank by about a fifth, from packing the numbers tighter."
         ]
       ],
-      "tips": []
+      "tips": [
+        [
+          "Numbers",
+          "159 MB to 127 MB, 20 percent smaller."
+        ]
+      ]
     },
     "cmssearchtuning:skipping": {
       "items": [
         [
           "SAY",
-          "Starting with the rarest word and skipping blocks: one query read 6 of 782 blocks."
+          "This one I like. It used to read the whole list for every word in the query. What it does now is start from the rarest word and skip over anything that can't possibly match, and in one test that took it from hundreds of blocks read down to a handful."
         ]
       ],
-      "tips": []
+      "tips": [
+        [
+          "Numbers",
+          "782 blocks read down to 6."
+        ]
+      ]
     },
     "cmssearchtuning:prefix": {
       "items": [
         [
           "SAY",
-          "Prefix searches union bitmaps instead of merging lists."
+          "Then \"starts with\" searches. If you type goo, that could be goose, good, Google, a whole bunch of words, and it used to go through each word's list of pages one at a time and merge them. Now it just keeps one checklist with a box for every page, ticks the boxes for all those words in one pass, and reads off what's ticked. About three and a half times faster."
         ]
       ],
-      "tips": []
+      "tips": [
+        [
+          "Numbers",
+          "6.0 ms to 1.7 ms (3.5x)."
+        ],
+        [
+          "If asked",
+          "\"Bitmap union\": the checklist is a bitmap, one bit per document. Each matching term's postings set bits (a union), instead of a k-way merge of the posting lists."
+        ]
+      ]
     },
     "cmssearchtuning:neon": {
       "items": [
         [
           "SAY",
-          "ARM NEON unpacks a block three times faster."
+          "On Apple's chips, and ARM chips in general, there's a way to do the same small step on several numbers at once, so reading through the index got about three times quicker there."
         ]
       ],
-      "tips": []
+      "tips": [
+        [
+          "Numbers",
+          "45 ns to 15 ns per block (3x)."
+        ]
+      ]
     },
     "cmssearchtuning:dates": {
       "items": [
         [
           "SAY",
-          "And a date index makes newest-first a hundred times faster."
+          "And sorting newest first, which pretty much any blog search wants. That went from being the slow case to basically free."
         ]
       ],
-      "tips": []
+      "tips": [
+        [
+          "Numbers",
+          "1,013 µs to 8 µs (about 127x)."
+        ]
+      ]
     },
     "cmssearchtuning:stack": {
       "items": [
         [
           "SAY",
-          "Through all of it there's no malloc on the query path. Everything a search needs lives on Goose's stack."
+          "And none of this asks the system for memory while it's answering a search. Everything a search needs sits on Goose's stack and it's gone when the search is done. Same plates as the start of the talk."
         ]
       ],
       "tips": [
@@ -1081,7 +1262,7 @@
       "items": [
         [
           "SAY",
-          "So how does it do against Lucene itself? Umbraco searches with Lucene, so we ran the same site on both, with 60 different search words so the cache mostly misses."
+          "Which brings up the comparison people actually ask about. Umbraco's search runs on Lucene, which is the engine behind a lot of the search you've used, so I put the same site on both and threw sixty different searches at it, so nothing could just come back out of a cache."
         ]
       ],
       "tips": []
@@ -1090,48 +1271,145 @@
       "items": [
         [
           "SAY",
-          "Core for core, goose-search does twice the searches per second."
+          "Give each one a single core and mine handles about twice as many searches."
         ]
       ],
-      "tips": []
+      "tips": [
+        [
+          "Numbers",
+          "About 2x Lucene, core for core."
+        ]
+      ]
     },
     "cmssearchlucene:four": {
       "items": [
         [
           "SAY",
-          "Four workers against Lucene on every core: still twice."
+          "If mine gets four cores and Lucene gets the whole machine, it's still about double."
         ]
       ],
-      "tips": []
+      "tips": [
+        [
+          "Numbers",
+          "About 2x with 4 workers against Lucene on every core."
+        ]
+      ]
     },
     "cmssearchlucene:ten": {
       "items": [
         [
           "SAY",
-          "Ten workers: three times."
+          "And give mine ten and it's closer to three times."
         ]
       ],
-      "tips": []
+      "tips": [
+        [
+          "Numbers",
+          "About 3x at 10 workers."
+        ]
+      ]
     },
     "cmssearchlucene:fts5": {
       "items": [
         [
           "SAY",
-          "And this is why we built it: on SQLite FTS5 we were behind Lucene."
+          "The reason I have my own engine at all is this card. When I started, on SQLite's built-in search, Lucene beat me. So I wrote one that doesn't lose."
         ]
       ],
       "tips": [
+        [
+          "Numbers",
+          "SQLite FTS5 on 4 workers: 16,140/s. Lucene: 21,404/s. goose-search on 4 workers: 44,814/s."
+        ],
         [
           "Source",
           "2026-11-21 cms-bench run (goose-cms r23). Whole search page over HTTP, not the raw libraries."
         ]
       ]
     },
+    "cmssearchprofile:intro": {
+      "items": [
+        [
+          "SAY",
+          "So the engine is quick. But nobody waits on an engine, they wait on the search page. And this part I think is worth hearing even if you never touch Goose. Before changing anything on that page, I measured where its time was actually going."
+        ]
+      ],
+      "tips": []
+    },
+    "cmssearchprofile:fts5": {
+      "items": [
+        [
+          "SAY",
+          "Starting out on SQLite's built-in search, most of the page's time went to SQLite itself. Hardly any of it was my code."
+        ]
+      ],
+      "tips": [
+        [
+          "Numbers",
+          "FTS5: 6,870 searches/s. 92 percent of a search was SQLite overhead."
+        ]
+      ]
+    },
+    "cmssearchprofile:index": {
+      "items": [
+        [
+          "SAY",
+          "Swapping in my own engine barely moved the page. A little. When I measured again, the search was now a tiny sliver of the page, and everything around it was eating the rest of the time."
+        ]
+      ],
+      "tips": [
+        [
+          "Numbers",
+          "goose-search: 8,030/s, about 15 percent faster. Search took 1 µs of a 150 µs page."
+        ]
+      ]
+    },
+    "cmssearchprofile:menu": {
+      "items": [
+        [
+          "SAY",
+          "So from there I stopped working on search and worked on the page. Caching the site menu, just that, roughly tripled it."
+        ]
+      ],
+      "tips": [
+        [
+          "Numbers",
+          "Menu cache: 24,622/s, about 3x."
+        ]
+      ]
+    },
+    "cmssearchprofile:results": {
+      "items": [
+        [
+          "SAY",
+          "The other big one was what the search actually hands back. Before, the engine only answered which pages match, so you'd get back a list of page IDs. Then to draw each result, the title, the link, the little summary, the page had to go back to the database for every single result. So a full page of results meant a whole bunch of extra trips. Now when a page gets indexed, I save those display bits right alongside it. A search comes back with the matches and everything needed to show them, and the page never touches the database. It's like a library card that already tells you the title and what the book's about, instead of just a shelf number you have to go walk to. That one about doubled it again."
+        ]
+      ],
+      "tips": [
+        [
+          "Numbers",
+          "Results in the index: 48,423/s, 2x again. 6k to 48k overall."
+        ],
+        [
+          "Source",
+          "2026-11-20/21 runs (r21 to r23). Repeated query; the 60-query mix is 44,814/s."
+        ]
+      ]
+    },
+    "cmssearchprofile:rule": {
+      "items": [
+        [
+          "SAY",
+          "With caching, what worries me is serving something stale, or worse, something private. So the rule is strict. The cache gets cleared every time someone publishes, and drafts and previews never go into it at all."
+        ]
+      ],
+      "tips": []
+    },
     "cmsbench:intro": {
       "items": [
         [
           "SAY",
-          "We built the same marketing site on six CMSes and benchmarked them on one machine."
+          "Last batch of numbers, and these are the ones I care most about. I built the same marketing site on six CMSes and tested them all the same way on one machine. Kentico isn't one of the six, I should say, because it needs a license."
         ]
       ],
       "tips": []
@@ -1140,28 +1418,42 @@
       "items": [
         [
           "SAY",
-          "goose-cms served about 111 thousand home pages a second. The next best, Umbraco, about 20 thousand: five and a half times fewer."
+          "First is how much traffic the home page can take. The callout there is against the best of the other five, which was Umbraco. I could have compared against the slowest one and gotten a much sillier number, and it wouldn't have told you anything."
         ]
       ],
-      "tips": []
+      "tips": [
+        [
+          "Numbers",
+          "goose-cms 111,488 req/s. #2 Umbraco 20,439. 5.5x."
+        ]
+      ]
     },
     "cmsbench:memory": {
       "items": [
         [
           "SAY",
-          "It idles at 29 MB. The next leanest, Drupal, needs 107: almost four times as much."
+          "Memory. Drupal was the next lightest, and this is a bit under a third of that. In practical terms it'll run fine on the cheapest plan your host sells, where some of the others want a decent server."
         ]
       ],
-      "tips": []
+      "tips": [
+        [
+          "Numbers",
+          "goose-cms 28.7 MB idle. #2 Drupal 107 MB. 3.7x less."
+        ]
+      ]
     },
     "cmsbench:startup": {
       "items": [
         [
           "SAY",
-          "And it serves its first page 0.6 seconds after starting. Drupal is close here, at 0.65."
+          "And startup, where I have to be honest, Drupal is right there. It's a few hundredths of a second behind, which I'd call a tie, and I'd rather tell you that than oversell it."
         ]
       ],
       "tips": [
+        [
+          "Numbers",
+          "goose-cms 0.58 s. Drupal 0.65 s. 12 percent ahead."
+        ],
         [
           "Source",
           "goose-cms 1.26 run on 2026-12-02; the other five from the 2026-11-20 run. Same machine and method."
@@ -1172,7 +1464,7 @@
       "items": [
         [
           "SAY",
-          "It isn't free."
+          "It does cost something, though, and I'd rather show you where it loses than have you find out later."
         ]
       ],
       "tips": []
@@ -1181,10 +1473,14 @@
       "items": [
         [
           "SAY",
-          "Changing a template means a rebuild and a restart: about 7 seconds. It used to be 80, until we split the build. WordPress is instant."
+          "It's compiled, so when you change a template there's a rebuild. That used to take over a minute, which was honestly painful. I split the build up and now it's a few seconds. WordPress is instant here, and that's just true. If your team is in templates all day long, you are going to feel it."
         ]
       ],
       "tips": [
+        [
+          "Numbers",
+          "Template change to visible: 7 s now, about 80 s before the split build. WordPress 0.1 s. In gweb dev it is about 3 s."
+        ],
         [
           "Build times (goose-cms 1.26, 2026-12-02)",
           "Template change to visible: 7.05 s in all 3 runs (gweb build 6.0 s + restart). Clean setup: 103 s, mostly one-time tool builds; the app's own first build was 41 s."
@@ -1195,16 +1491,21 @@
       "items": [
         [
           "SAY",
-          "Editors still rated it the best of the six."
+          "On the editing side it came out best of the six. I should be clear about where that score comes from, though. It was AI agents doing the same editing tasks in each CMS, with no human editors in that test, so read it with that in mind."
         ]
       ],
-      "tips": []
+      "tips": [
+        [
+          "Numbers",
+          "Editor score 4 of 5. Others 3 to 3.5. From agent-driven editor tasks in November, not rerun on 1.26."
+        ]
+      ]
     },
     "cmstradeoff:edits": {
       "items": [
         [
           "SAY",
-          "Content edits are instant. Only code changes need a build."
+          "And the wait only lands on developers. An editor changing content never sits through a build, their edits show up right away."
         ]
       ],
       "tips": []
@@ -1213,7 +1514,7 @@
       "items": [
         [
           "SAY",
-          "You pay at build time, so visitors never pay at request time."
+          "That's the trade I made, basically. Developers pay a few seconds at build time, and visitors don't pay anything when they ask for a page."
         ]
       ],
       "tips": []
@@ -1222,7 +1523,7 @@
       "items": [
         [
           "SAY",
-          "How do you know an admin makes sense? We had agents use it like people."
+          "One more thing, about how I tested it, and this might be useful to you even if Goose never is. It's hard to know if an admin makes sense to people when you're the one who built it. What I did was have AI agents use it the way people would, clicking through it in a browser."
         ]
       ],
       "tips": []
@@ -1231,7 +1532,7 @@
       "items": [
         [
           "SAY",
-          "Goldfish reviewers have no memory. They see each screen cold."
+          "The first kind is the goldfish. It has no memory at all, so every screen is the first screen it's ever seen, and it trips in the same places a brand new user would."
         ]
       ],
       "tips": []
@@ -1240,7 +1541,7 @@
       "items": [
         [
           "SAY",
-          "An elephant knows the whole thing and spots screens that disagree."
+          "The elephant is the opposite. It knows the whole admin and runs full tasks, so it's good at spotting two screens that do the same thing in different ways."
         ]
       ],
       "tips": []
@@ -1249,7 +1550,7 @@
       "items": [
         [
           "SAY",
-          "A blind editor edits a real site without reading the code."
+          "Then there's one that edits a real site and never gets to see the code. It doesn't even get the docs until it's stuck."
         ]
       ],
       "tips": []
@@ -1258,7 +1559,7 @@
       "items": [
         [
           "SAY",
-          "And a dev and an editor agent build one site together using every feature."
+          "And a pair of agents, one playing developer and one playing editor, who build a site together and try to use every feature along the way."
         ]
       ],
       "tips": []
@@ -1267,7 +1568,7 @@
       "items": [
         [
           "SAY",
-          "Findings go to fix agents in parallel, we click through the demo, then run the tests and release. Then around again."
+          "Whatever they find goes off to other agents that fix things in parallel. I click through the result myself before anything else happens, then the tests run and it gets released, and the loop starts over. I also do my own pass each release, with a little Firefox extension for taking notes page by page."
         ]
       ],
       "tips": []
@@ -1276,7 +1577,7 @@
       "items": [
         [
           "SAY",
-          "We stopped at 4.5 out of 5, because an LLM reviewer will always find something."
+          "You do have to know when to stop, though. An LLM reviewer will always find something to complain about. My bar is four and a half out of five, and once it's there I stop."
         ]
       ],
       "tips": []
@@ -1285,7 +1586,7 @@
       "items": [
         [
           "SAY",
-          "Getting started is a handful of commands."
+          "If you want to try it, getting going is pretty short."
         ]
       ],
       "tips": []
@@ -1294,25 +1595,35 @@
       "items": [
         [
           "SAY",
-          "cms new, seed, add a user, gweb dev."
+          "You create a project, load the starter content, add yourself as a user and start it up. Four commands, and you've got a site and an admin running."
         ]
       ],
-      "tips": []
+      "tips": [
+        [
+          "Numbers",
+          "cms new, seed, add a user, gweb dev."
+        ]
+      ]
     },
     "cmsquickstart:ship": {
       "items": [
         [
           "SAY",
-          "To deploy you copy one binary and one database file. The whole project is 29 MB."
+          "Deploying is the same story as gweb, one program plus one SQLite file. The whole project folder is around thirty megs. The others go from over a hundred up past a gigabyte."
         ]
       ],
-      "tips": []
+      "tips": [
+        [
+          "Numbers",
+          "29 MB project. Others: 123 MB to 1.37 GB."
+        ]
+      ]
     },
     "cmsquickstart:docs": {
       "items": [
         [
           "SAY",
-          "The Docker image and a production checklist are in the docs."
+          "If you'd rather run it in Docker, or you want the production checklist, that's written up in the docs."
         ]
       ],
       "tips": []
@@ -1321,7 +1632,7 @@
       "items": [
         [
           "SAY",
-          "That's it. Questions?"
+          "So that's goose-cms. A CMS built on gweb, which is written in Goose, the language with no heap that I started with. I'd love to hear questions, so go ahead."
         ]
       ],
       "tips": []

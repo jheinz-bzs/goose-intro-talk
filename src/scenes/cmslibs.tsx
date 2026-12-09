@@ -22,7 +22,7 @@ export default makeScene2D(function* (view) {
 
   view.add(
     <Node ref={stage} x={-960} y={-540}>
-      <Header items={head} kind="compact" eyebrow="Goose All the Way Down" title="Our Own Libraries" subtitle="When the CMS needed something, we wrote it in Goose." />
+      <Header items={head} kind="compact" eyebrow="Goose All the Way Down" title="My Own Libraries" subtitle="When the CMS needed something, I wrote it in Goose." />
       {rows.map((row, r) => (
         <Node ref={row}>
           {LIBS.slice(r * 3, r * 3 + 3).map(([name, what], i) => {
